@@ -1,0 +1,38 @@
+{
+  "name": "disk-analyzer",
+  "version": "1.0.0",
+  "description": "跨平台桌面磁盘空间分析器",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:vite\" \"npm run dev:electron\"",
+    "dev:vite": "vite",
+    "dev:electron": "wait-on http://localhost:5173 && electron .",
+    "build": "npm run build:vite && npm run build:electron",
+    "build:vite": "tsc && vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "preview": "vite preview",
+    "start": "npm run build && electron ."
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "antd": "^5.21.2",
+    "echarts": "^5.5.1",
+    "echarts-for-react": "^3.0.2",
+    "zustand": "^4.5.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "@types/node": "^22.7.5",
+    "@vitejs/plugin-react": "^4.3.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.8",
+    "electron": "^32.1.2",
+    "concurrently": "^9.0.1",
+    "wait-on": "^8.0.1"
+  },
+  "keywords": ["electron", "react", "typescript", "disk", "analyzer"],
+  "author": "",
+  "license": "MIT"
+}
